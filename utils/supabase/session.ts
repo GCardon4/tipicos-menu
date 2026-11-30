@@ -2,7 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
 /**
- * Refresca la sesión de Supabase en el proxy y devuelve los claims verificados.
+ * Refresca la sesión de Supabase en el proxy y devuelve los claims verificados
+ * junto con el cliente (para consultar el rol del usuario).
  * Úsalo solo en rutas que dependan de la sesión (/admin), no en la carta pública.
  */
 export async function updateSession(request: NextRequest) {
@@ -27,5 +28,5 @@ export async function updateSession(request: NextRequest) {
 
   // getClaims valida la firma del JWT (no confiar en getSession en el servidor).
   const { data } = await supabase.auth.getClaims();
-  return { response, claims: data?.claims ?? null };
+  return { supabase, claims: data?.claims ?? null, getResponse: () => response };
 }

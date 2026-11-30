@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import { isAdminClaims } from "./auth-claims";
+import { isAdminUser } from "./is-admin";
 
 /**
  * Guarda de acceso: el proxy es solo una primera barrera optimista,
@@ -11,6 +11,6 @@ import { isAdminClaims } from "./auth-claims";
 export async function requireAdmin() {
   const supabase = createClient(await cookies());
   const { data } = await supabase.auth.getClaims();
-  if (!isAdminClaims(data?.claims)) redirect("/admin/login");
+  if (!data?.claims || !(await isAdminUser(supabase))) redirect("/admin/login");
   return supabase;
 }

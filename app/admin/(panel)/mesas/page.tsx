@@ -3,8 +3,10 @@ import { headers } from "next/headers";
 import QRCode from "qrcode";
 import {
   DeleteTableButton,
+  EditTableForm,
   NewTableForm,
   PrintButton,
+  RegenerateCodeButton,
 } from "@/components/admin/TableControls";
 import { requireAdmin } from "@/lib/admin/auth";
 import { setTableActive } from "./actions";
@@ -103,7 +105,15 @@ export default async function TablesPage() {
                 >
                   {t.url}
                 </a>
-                <div className="mt-3 flex items-center justify-between print:hidden">
+                <div className="mt-3 flex flex-wrap items-center gap-1 print:hidden">
+                  <a
+                    href={t.qr}
+                    download={`qr-mesa-${t.number}.svg`}
+                    className="flex h-9 items-center rounded-lg px-3 text-sm font-semibold text-primary-container hover:bg-surface-container"
+                  >
+                    Descargar QR
+                  </a>
+                  <RegenerateCodeButton id={t.id} name={name} />
                   <form action={setTableActive.bind(null, t.id, !t.active)}>
                     <button
                       type="submit"
@@ -112,8 +122,12 @@ export default async function TablesPage() {
                       {t.active ? "Desactivar" : "Activar"}
                     </button>
                   </form>
-                  <DeleteTableButton id={t.id} name={name} />
+                  <div className="ml-auto">
+                    <DeleteTableButton id={t.id} name={name} />
+                  </div>
                 </div>
+                {/* key: al guardar, el formulario se reinicia con los valores nuevos. */}
+                <EditTableForm key={`${t.number}-${t.label ?? ""}`} table={t} />
               </li>
             );
           })}

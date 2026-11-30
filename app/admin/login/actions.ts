@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { isAdminClaims } from "@/lib/admin/auth-claims";
+import { isAdminUser } from "@/lib/admin/is-admin";
 import { createClient } from "@/utils/supabase/server";
 
 export type LoginState = { error?: string } | undefined;
@@ -16,8 +16,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { error: "Correo o contraseña incorrectos." };
 
-  const { data } = await supabase.auth.getClaims();
-  if (!isAdminClaims(data?.claims)) {
+  if (!(await isAdminUser(supabase))) {
     await supabase.auth.signOut();
     return { error: "Esta cuenta no tiene permisos de administrador." };
   }

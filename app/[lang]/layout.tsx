@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { jakarta, newsreader } from "@/lib/fonts";
 import { locales } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionary";
@@ -11,7 +12,9 @@ export function generateStaticParams() {
 // Necesario para que las URLs absolutas de og:image funcionen al compartir.
 const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
 
-const ogLocale = { es: "es_CO", en: "en_US", fr: "fr_FR" } as const;
+const GTM_ID = "GTM-W2QKXP7P";
+
+const ogLocale ={ es: "es_CO", en: "en_US", fr: "fr_FR" } as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -38,6 +41,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
 
   return (
     <html lang={locale} className={`${newsreader.variable} ${jakarta.variable}`}>
+      {/* Solo en la carta pública: el panel /admin tiene su propio layout y no se mide. */}
+      <GoogleTagManager gtmId={GTM_ID} />
       <body className="min-h-dvh bg-surface font-sans text-on-surface antialiased">
         {children}
       </body>
