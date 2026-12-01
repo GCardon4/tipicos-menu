@@ -28,6 +28,12 @@ const L = (es: string, en: string, fr: string): Localized => ({ es, en, fr });
 /** Mismo texto en los tres idiomas (nombres propios). */
 const same = (text: string): Localized => L(text, text, text);
 
+const juiceFlavors = L(
+  "Guanábana, Mango, Mora o Maracuyá",
+  "Soursop, Mango, Andean Blackberry or Passion Fruit",
+  "Corossol, Mangue, Mûre des Andes ou Fruit de la Passion",
+);
+
 export const menu: MenuCategory[] = [
   {
     id: "entradas",
@@ -297,6 +303,115 @@ export const menu: MenuCategory[] = [
           "Blanc de Poulet aux Crevettes",
         ),
       },
+    ],
+  },
+  {
+    id: "sopas",
+    name: L("Sopas", "Soups", "Soupes"),
+    items: [
+      {
+        id: "sopa-del-dia",
+        price: 10000,
+        name: L("Sopa del Día", "Soup of the Day", "Soupe du Jour"),
+      },
+      {
+        id: "porcion-frijoles",
+        price: 10000,
+        name: L("Porción de Frijoles", "Side of Beans", "Portion de Haricots"),
+      },
+      {
+        id: "consome-bagre",
+        price: 10000,
+        name: L("Consomé de Bagre", "Catfish Consommé", "Consommé de Poisson-chat"),
+      },
+    ],
+  },
+  {
+    id: "bebidas",
+    name: L("Bebidas", "Drinks", "Boissons"),
+    items: [
+      {
+        id: "jugo-agua",
+        price: 8000,
+        name: L("Jugo Natural en Agua", "Fresh Juice with Water", "Jus Naturel à l'Eau"),
+        details: juiceFlavors,
+      },
+      {
+        id: "jugo-leche",
+        price: 10000,
+        name: L("Jugo Natural en Leche", "Fresh Juice with Milk", "Jus Naturel au Lait"),
+        details: juiceFlavors,
+      },
+      { id: "milo", price: 12000, name: same("Milo") },
+      {
+        id: "limonada-natural",
+        price: 8000,
+        name: L("Limonada Natural", "Fresh Lemonade", "Citronnade Maison"),
+      },
+      {
+        id: "limonada-coco",
+        price: 12000,
+        name: L("Limonada de Coco", "Coconut Lemonade", "Citronnade à la Noix de Coco"),
+      },
+      {
+        id: "limonada-cereza",
+        price: 12000,
+        name: L("Limonada de Cereza", "Cherry Lemonade", "Citronnade à la Cerise"),
+      },
+      {
+        id: "limonada-yerbabuena",
+        price: 12000,
+        name: L("Limonada de Yerbabuena", "Mint Lemonade", "Citronnade à la Menthe"),
+      },
+      {
+        id: "guarapo",
+        price: 5000,
+        name: L("Guarapo", "Guarapo (Sugarcane Drink)", "Guarapo (Boisson à la Canne à Sucre)"),
+      },
+      {
+        id: "jarra-guarapo",
+        price: 25000,
+        name: L("Jarra de Guarapo", "Pitcher of Guarapo", "Carafe de Guarapo"),
+      },
+      {
+        id: "jarra-refajo",
+        price: 40000,
+        name: L(
+          "Jarra de Refajo",
+          "Pitcher of Refajo (Beer and Soda)",
+          "Carafe de Refajo (Bière et Soda)",
+        ),
+      },
+      {
+        id: "jarra-limonada",
+        price: 25000,
+        name: L("Jarra de Limonada Natural", "Pitcher of Fresh Lemonade", "Carafe de Citronnade Maison"),
+      },
+      { id: "gaseosa", price: 5000, name: L("Gaseosa", "Soft Drink", "Soda") },
+      {
+        id: "cerveza-nacional",
+        price: 7000,
+        name: L("Cerveza Nacional", "Colombian Beer", "Bière Colombienne"),
+      },
+    ],
+  },
+  {
+    id: "cocteles",
+    name: L("Cocteles", "Cocktails", "Cocktails"),
+    items: [
+      { id: "mojito", price: 28000, name: same("Mojito") },
+      { id: "margarita", price: 28000, name: same("Margarita") },
+      { id: "tequila-sunrise", price: 28000, name: same("Tequila Sunrise") },
+      {
+        id: "tinto-de-verano",
+        price: 30000,
+        name: L(
+          "Tinto de Verano",
+          "Tinto de Verano (Red Wine and Lemon Soda)",
+          "Tinto de Verano (Vin Rouge et Limonade)",
+        ),
+      },
+      { id: "daiquiri", price: 28000, name: same("Daiquiri") },
     ],
   },
 ];

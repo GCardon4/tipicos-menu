@@ -19,5 +19,9 @@
     "sent": "Sent",
     "sentMessage": "Done! We've let the staff know.",
     "errorMessage": "We couldn't send your request. Please try again or wave to a waiter."
+  },
+  "whatsapp": {
+    "label": "Book a table on WhatsApp",
+    "message": "Hello, I would like to make a reservation at La Casa de los Típicos."
   }
 }

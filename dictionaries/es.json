@@ -19,5 +19,9 @@
     "sent": "Enviado",
     "sentMessage": "¡Listo! Ya avisamos al personal.",
     "errorMessage": "No pudimos enviar la solicitud. Inténtalo de nuevo o llama al mesero."
+  },
+  "whatsapp": {
+    "label": "Reservar por WhatsApp",
+    "message": "Hola, quiero hacer una reserva en La Casa de los Típicos."
   }
 }

@@ -48,4 +48,31 @@
 - Pechuga en Camarones: $58.000
 (_Acompañados de Papas a la francesa, Ensalada y Patacón_)
 
+# Sopas
+- Sopa del Día: $10.000
+- Porción de Frijoles $10.000
+- Consome de Bagre $10.000
+
 # Bebidas
+- Jugos Naturales en Agua: $8.000
+- Jugos Naturales en Leche: $10.000
+(_Guanábana, Mango, Mora, Maracuyá_)
+
+- Milo: $12.000
+- Limonada Natural: $8.000
+- Limonada de Coco: $12.000
+- Liomnada de Cereza: $12.000
+- Liomonada Yerbabuena: $12.000
+- Guarapo: $5.000
+- Jara de Guarapo: $25.000
+- Jarra de Refajo: $40.000
+- Jarra Limonada Natural: $25.000
+- Gaseosa: $5.000
+- Cerveza Nacional: $7.000
+
+# Cocteles
+- Mojito: $28.000
+- Margarita: $28.000
+- Tequila Sunrise: $28.000
+- Tinto de Verano: $30.000
+- Daikiri: $28.000
