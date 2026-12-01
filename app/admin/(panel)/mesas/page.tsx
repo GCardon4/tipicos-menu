@@ -12,9 +12,8 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { setTableActive } from "./actions";
 
 interface Table {
-  id: string;
-  number: number;
-  label: string | null;
+  id: number;
+  name: string;
   code: string;
   active: boolean;
 }
@@ -27,6 +26,15 @@ async function siteUrl() {
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   return `${proto}://${host}`;
 }
+
+/** "Terraza 1" -> "terraza-1" (nombre del archivo del QR). */
+const slug = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "mesa";
 
 async function qrDataUrl(url: string) {
   const svg = await QRCode.toString(url, {
@@ -41,12 +49,19 @@ async function qrDataUrl(url: string) {
 export default async function TablesPage() {
   const supabase = await requireAdmin();
   const [{ data }, base] = await Promise.all([
-    supabase.from("restaurant_tables").select("id,number,label,code,active").order("number"),
+    supabase.from("tables").select("id,name,code,active"),
     siteUrl(),
   ]);
 
-  const tables = (data ?? []) as Table[];
-  const nextNumber = (tables.at(-1)?.number ?? 0) + 1;
+  // Orden natural: "Mesa 2" antes que "Mesa 10".
+  const tables = ((data ?? []) as Table[]).toSorted((a, b) =>
+    a.name.localeCompare(b.name, "es", { numeric: true, sensitivity: "base" }),
+  );
+  // Sugerencia para la siguiente mesa: el primer "Mesa N" libre.
+  const taken = new Set(tables.map((t) => t.name.toLowerCase()));
+  let n = tables.length + 1;
+  while (taken.has(`mesa ${n}`)) n++;
+  const suggestedName = `Mesa ${n}`;
   // El enlace no lleva idioma: el proxy elige el del navegador del cliente.
   const cards = await Promise.all(
     tables.map(async (t) => {
@@ -63,7 +78,7 @@ export default async function TablesPage() {
       </div>
 
       <div className="mt-6 rounded-lg bg-surface-container-lowest p-4 shadow-[0_2px_16px_rgba(28,67,47,0.06)] print:hidden">
-        <NewTableForm nextNumber={nextNumber} />
+        <NewTableForm suggestedName={suggestedName} />
       </div>
 
       {cards.length === 0 ? (
@@ -73,7 +88,7 @@ export default async function TablesPage() {
       ) : (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:grid-cols-2">
           {cards.map((t) => {
-            const name = t.label || `Mesa ${t.number}`;
+            const { name } = t;
             return (
               <li
                 key={t.id}
@@ -108,7 +123,7 @@ export default async function TablesPage() {
                 <div className="mt-3 flex flex-wrap items-center gap-1 print:hidden">
                   <a
                     href={t.qr}
-                    download={`qr-mesa-${t.number}.svg`}
+                    download={`qr-${slug(name)}.svg`}
                     className="flex h-9 items-center rounded-lg px-3 text-sm font-semibold text-primary-container hover:bg-surface-container"
                   >
                     Descargar QR
@@ -127,7 +142,7 @@ export default async function TablesPage() {
                   </div>
                 </div>
                 {/* key: al guardar, el formulario se reinicia con los valores nuevos. */}
-                <EditTableForm key={`${t.number}-${t.label ?? ""}`} table={t} />
+                <EditTableForm key={name} table={t} />
               </li>
             );
           })}

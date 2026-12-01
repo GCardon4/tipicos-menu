@@ -12,7 +12,7 @@ import {
 const input =
   "h-11 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20";
 
-export function NewTableForm({ nextNumber }: { nextNumber: number }) {
+export function NewTableForm({ suggestedName }: { suggestedName: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [state, action, pending] = useActionState<TableFormState, FormData>(
     async (prev, formData) => {
@@ -26,21 +26,16 @@ export function NewTableForm({ nextNumber }: { nextNumber: number }) {
   return (
     <form ref={formRef} action={action} className="flex flex-wrap items-end gap-3">
       <label className="flex flex-col gap-1 text-sm font-semibold">
-        Número
+        Nombre de la mesa
         <input
-          key={nextNumber}
-          name="number"
-          type="number"
-          min={1}
-          max={9999}
+          key={suggestedName}
+          name="name"
           required
-          defaultValue={nextNumber}
-          className={`${input} w-24`}
+          maxLength={40}
+          defaultValue={suggestedName}
+          placeholder="Mesa 1, Terraza 2…"
+          className={`${input} w-56`}
         />
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-semibold">
-        Nombre (opcional)
-        <input name="label" maxLength={40} placeholder="Terraza 1" className={`${input} w-48`} />
       </label>
       <button
         type="submit"
@@ -57,9 +52,8 @@ export function NewTableForm({ nextNumber }: { nextNumber: number }) {
 }
 
 interface EditableTable {
-  id: string;
-  number: number;
-  label: string | null;
+  id: number;
+  name: string;
 }
 
 export function EditTableForm({ table }: { table: EditableTable }) {
@@ -79,25 +73,13 @@ export function EditTableForm({ table }: { table: EditableTable }) {
         Editar
       </summary>
       <form action={action} className="mt-2 flex flex-wrap items-end gap-2">
-        <label className="flex flex-col gap-1 text-sm font-semibold">
-          Número
-          <input
-            name="number"
-            type="number"
-            min={1}
-            max={9999}
-            required
-            defaultValue={table.number}
-            className={`${input} w-20`}
-          />
-        </label>
         <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-semibold">
           Nombre
           <input
-            name="label"
+            name="name"
+            required
             maxLength={40}
-            defaultValue={table.label ?? ""}
-            placeholder="Terraza 1"
+            defaultValue={table.name}
             className={`${input} w-full`}
           />
         </label>
@@ -116,7 +98,7 @@ export function EditTableForm({ table }: { table: EditableTable }) {
   );
 }
 
-export function RegenerateCodeButton({ id, name }: { id: string; name: string }) {
+export function RegenerateCodeButton({ id, name }: { id: number; name: string }) {
   return (
     <form
       action={regenerateTableCode.bind(null, id)}
@@ -136,7 +118,7 @@ export function RegenerateCodeButton({ id, name }: { id: string; name: string })
   );
 }
 
-export function DeleteTableButton({ id, name }: { id: string; name: string }) {
+export function DeleteTableButton({ id, name }: { id: number; name: string }) {
   return (
     <form
       action={deleteTable.bind(null, id)}

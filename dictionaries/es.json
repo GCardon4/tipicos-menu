@@ -9,7 +9,6 @@
   "metaDescription": "Carta de comida típica colombiana: entradas, desayunos, típicos, sancochos y parrilla.",
   "categoriesLabel": "Categorías de la carta",
   "languageLabel": "Idioma",
-  "table": "Mesa {number}",
   "service": {
     "title": "¿Necesitas algo?",
     "waiter": "Llamar al mesero",

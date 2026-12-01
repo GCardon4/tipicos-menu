@@ -10,7 +10,7 @@ export default async function TablePage({ params }: PageProps<"/[lang]/mesa/[cod
   const dict = await getDictionary(locale);
 
   const { data } = await createAnonClient().rpc("get_table_public", { p_code: code });
-  const table = (data as { number: number; label: string | null }[] | null)?.[0];
+  const table = (data as { name: string }[] | null)?.[0];
   if (!table) notFound();
 
   return (
@@ -18,7 +18,7 @@ export default async function TablePage({ params }: PageProps<"/[lang]/mesa/[cod
       locale={locale}
       dict={dict}
       path={`/mesa/${encodeURIComponent(code)}`}
-      tableLabel={table.label || dict.table.replace("{number}", String(table.number))}
+      tableLabel={table.name}
       footer={<ServiceBar code={code} labels={dict.service} />}
     />
   );

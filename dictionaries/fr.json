@@ -9,7 +9,6 @@
   "metaDescription": "Carte de cuisine typique colombienne : entrées, petits-déjeuners, plats typiques, soupes et grillades.",
   "categoriesLabel": "Catégories de la carte",
   "languageLabel": "Langue",
-  "table": "Table {number}",
   "service": {
     "title": "Besoin de quelque chose ?",
     "waiter": "Appeler le serveur",

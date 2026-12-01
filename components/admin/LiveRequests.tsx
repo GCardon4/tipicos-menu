@@ -134,7 +134,7 @@ export function LiveRequests({ initial }: { initial: PendingRequest[] }) {
               >
                 <div className="min-w-0">
                   <p className="font-serif text-2xl font-semibold text-primary">
-                    {r.table.label || `Mesa ${r.table.number}`}
+                    {r.table.name}
                   </p>
                   <p className={`text-sm font-semibold ${urgent ? "text-secondary" : "text-on-surface"}`}>
                     {serviceTypeLabelEs[r.type]}
