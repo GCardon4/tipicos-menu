@@ -2,6 +2,9 @@ import type { StaticImageData } from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import babyBeefImg from "@/public/images/baby-beef.png";
 import bandejaPaisaImg from "@/public/images/bandeja-paisa.png";
+import entradasImg from "@/public/images/screen.png";
+import polloImg from "@/public/images/crispy.png";
+import pescadosImg from "@/public/images/sea-bass.png";
 
 export type Localized = Record<Locale, string>;
 
@@ -38,6 +41,14 @@ export const menu: MenuCategory[] = [
   {
     id: "entradas",
     name: L("Entradas", "Starters", "Entrées"),
+    image: {
+      src: entradasImg,
+      alt: L(
+        "Empanadas y croquetas doradas con salsas sobre una pizarra",
+        "Golden empanadas and croquettes with dipping sauces on a slate board",
+        "Empanadas et croquettes dorées avec sauces sur une ardoise",
+      ),
+    },
     items: [
       {
         id: "ceviche-chicharron",
@@ -228,6 +239,14 @@ export const menu: MenuCategory[] = [
   {
     id: "pescados",
     name: L("Pescados", "Fish", "Poissons"),
+    image: {
+      src: pescadosImg,
+      alt: L(
+        "Filete de pescado a la parrilla con espárragos y salsa de limón",
+        "Grilled fish fillet with asparagus and lemon butter sauce",
+        "Filet de poisson grillé avec asperges et sauce au citron",
+      ),
+    },
     items: [
       {
         id: "trucha-guatapense",
@@ -264,6 +283,14 @@ export const menu: MenuCategory[] = [
   {
     id: "pollo",
     name: L("Pollo", "Chicken", "Poulet"),
+    image: {
+      src: polloImg,
+      alt: L(
+        "Pollo asado dorado con limón, ajo y hierbas sobre una tabla de madera",
+        "Golden roast chicken with lemon, garlic and herbs on a wooden board",
+        "Poulet rôti doré au citron, à l'ail et aux herbes sur une planche en bois",
+      ),
+    },
     note: L(
       "Acompañados de Papas a la Francesa, Ensalada y Patacón",
       "Served with French Fries, Salad and Patacón (Fried Plantain)",

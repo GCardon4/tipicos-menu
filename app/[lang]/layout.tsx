@@ -10,6 +10,13 @@ export function generateStaticParams() {
 }
 
 // Necesario para que las URLs absolutas de og:image funcionen al compartir.
+// Las páginas se generan al compilar: NEXT_PUBLIC_SITE_URL debe existir en el build
+// (en Coolify, marcada como "Build Variable"); si falta, WhatsApp recibe una URL localhost.
+if (!process.env.NEXT_PUBLIC_SITE_URL && process.env.NODE_ENV === "production") {
+  console.warn(
+    "[og] NEXT_PUBLIC_SITE_URL no está definida: la imagen al compartir apuntará a http://localhost:3000.",
+  );
+}
 const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
 
 const GTM_ID = "GTM-W2QKXP7P";

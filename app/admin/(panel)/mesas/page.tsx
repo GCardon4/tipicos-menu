@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Suspense } from "react";
+import { PanelSpinner } from "@/components/admin/PanelSpinner";
 import { headers } from "next/headers";
 import QRCode from "qrcode";
 import {
@@ -46,7 +48,16 @@ async function qrDataUrl(url: string) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-export default async function TablesPage() {
+// Suspense dentro de la página: un límite nuevo en cada navegación entre páginas del panel.
+export default function TablesPage() {
+  return (
+    <Suspense fallback={<PanelSpinner />}>
+      <Tables />
+    </Suspense>
+  );
+}
+
+async function Tables() {
   const supabase = await requireAdmin();
   const [{ data }, base] = await Promise.all([
     supabase.from("tables").select("id,name,code,active"),
