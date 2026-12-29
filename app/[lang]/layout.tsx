@@ -43,13 +43,22 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+  title: 'google-site-verification',
+  description:
+    'google-site-verification',
+  verification: {
+    google: '7BeYlOv9kme1OKvHIoId7P_az3bhauzLmmxJmO1O524',
+  },
+};
+
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
 
   return (
     <html lang={locale} className={`${newsreader.variable} ${jakarta.variable}`}>
       {/* Solo en la carta pública: el panel /admin tiene su propio layout y no se mide. */}
-      <meta name="google-site-verification" content="7BeYlOv9kme1OKvHIoId7P_az3bhauzLmmxJmO1O524" />
       <GoogleTagManager gtmId={GTM_ID} />
       <body className="min-h-dvh bg-surface font-sans text-on-surface antialiased">
         {children}
