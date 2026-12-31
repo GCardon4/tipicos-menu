@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MenuView } from "@/components/MenuView";
 import { ServiceBar } from "@/components/ServiceBar";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionary";
 import { createAnonClient } from "@/utils/supabase/anon";
+
+// Enlaces de los QR de cada mesa: no deben aparecer en Google.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function TablePage({ params }: PageProps<"/[lang]/mesa/[code]">) {
   const { code } = await params;
